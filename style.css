@@ -19,7 +19,7 @@ header {
 header input {
     margin-top: 10px;
     padding: 8px 15px;
-    width: 260px;
+    width: min(100%, 340px);
     border-radius: 20px;
     border: none;
 }
@@ -67,7 +67,7 @@ header input {
 }
 
 button {
-    background: #27ae60;
+    background: #167143;
     color: white;
     border: none;
     padding: 8px 16px;
@@ -76,5 +76,18 @@ button {
 }
 
 button:hover {
-    background: #219150;
+    background: #105735;
 }
+
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; clip: rect(0,0,0,0); overflow: hidden; }
+header input:focus, button:focus-visible { outline: 3px solid #e0a52a; outline-offset: 3px; }
+.cart { max-width: 780px; margin: 1.5rem auto 0; padding: 1.25rem; background: #fff; border: 1px solid #d1dce3; border-radius: 12px; }
+.cart h2, .cart p { margin-bottom: .75rem; }
+.cart ul { list-style: none; }
+.cart li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .5rem 0; border-top: 1px solid #e2e8f0; }
+.cart button { margin-top: .5rem; }
+button:disabled { opacity: .5; cursor: default; }
+#noResults { text-align: center; margin: 2rem; }
+@media (max-width: 520px) { .cart { margin: 1rem; } .products { padding: 1rem; gap: 1rem; } .card { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
