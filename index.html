@@ -2,102 +2,103 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Local-Mart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daily Mart | Everyday essentials</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-    <h1>🛒Local-Mart</h1>
+    <h1>Daily Mart</h1>
         <p>Daily Use Items</p>
-    <input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProduct()">
+    <label for="searchInput" class="sr-only">Search products</label>
+    <input type="search" id="searchInput" placeholder="Search products...">
 </header>
 
-<section class="products" id="productList">
+<main>
+<section class="cart" aria-labelledby="cartTitle">
+    <h2 id="cartTitle">Your cart</h2>
+    <p id="cartSummary" role="status">0 items · ₹0</p>
+    <ul id="cartItems"></ul>
+    <button type="button" id="clearCart">Clear cart</button>
+</section>
+<p id="noResults" hidden>No products match your search.</p>
+<section class="products" id="productList" aria-label="Products">
 
     <div class="card">
-        <img src="brush.jpg">
+        <img src="brush.jpg" alt="Toothbrush" loading="lazy">
         <h2>Toothbrush</h2>
         <span>₹50</span>
-        <button>Add to Cart</button>
+        <button type="button">Add to Cart</button>
     </div>
 
     <div class="card">
-        <img src="shampo.jpg">
+        <img src="soap.jpg" alt="Soap" loading="lazy">
         <h2>Soap</h2>
         <span>₹30</span>
-        <button>Add to Cart</button>
+        <button type="button">Add to Cart</button>
     </div>
 
     <div class="card">
-        <img src="notebook.jpg">
+        <img src="notebook.jpg" alt="Notebook" loading="lazy">
         <h2>Notebook</h2>
         <span>₹80</span>
-        <button>Add to Cart</button>
+        <button type="button">Add to Cart</button>
     </div>
 
     <div class="card">
-        <img src="bottle.jpg">
+        <img src="bottle.jpg" alt="Water Bottle" loading="lazy">
         <h2>Water Bottle</h2>
         <span>₹150</span>
-        <button>Add to Cart</button>
+        <button type="button">Add to Cart</button>
     </div>
 
     <div class="card">
-        <img src="facewash.jpg">
+        <img src="facewash.jpg" alt="Face Wash" loading="lazy">
         <h2>Face Wash</h2>
         <span>₹120</span>
-        <button>Add to Cart</button>
+        <button type="button">Add to Cart</button>
     </div>
 
     <div class="card">
-        <img src="shampo.jpg">
+        <img src="shampo.jpg" alt="Shampoo" loading="lazy">
         <h2>Shampoo</h2>
         <span>₹180</span>
-        <button>Add to Cart</button>
+        <button type="button">Add to Cart</button>
     </div>
 
     <div class="card">
-        <img src="handsenitazier.jpg">
+        <img src="handsenitazier.jpg" alt="Hand Sanitizer" loading="lazy">
         <h2>Hand Sanitizer</h2>
         <span>₹60</span>
-        <button>Add to Cart</button>
+        <button type="button">Add to Cart</button>
     </div>
 
     <div class="card">
-        <img src="pen.jpg">
+        <img src="pen.jpg" alt="Pen" loading="lazy">
         <h2>Pen</h2>
         <span>₹10</span>
-        <button>Add to Cart</button>
+        <button type="button">Add to Cart</button>
     </div>
 
     <div class="card">
-        <img src="towel.jpg">
+        <img src="towel.jpg" alt="Towel" loading="lazy">
         <h2>Towel</h2>
         <span>₹250</span>
-        <button>Add to Cart</button>
+        <button type="button">Add to Cart</button>
     </div>
 
     <div class="card">
-        <img src="deterzent.jpg">
+        <img src="deterzent.jpg" alt="Detergent" loading="lazy">
         <h2>Detergent</h2>
         <span>₹220</span>
-        <button>Add to Cart</button>
+        <button type="button">Add to Cart</button>
     </div>
 
 </section>
 
-<script>
-function searchProduct() {
-    let input = document.getElementById("searchInput").value.toLowerCase();
-    let cards = document.getElementsByClassName("card");
-
-    for (let i = 0; i < cards.length; i++) {
-        let title = cards[i].getElementsByTagName("h2")[0].innerText.toLowerCase();
-        cards[i].style.display = title.includes(input) ? "block" : "none";
-    }
-}
-</script>
+</main>
+<script src="app.js" defer></script>
 
 </body>
 </html>
